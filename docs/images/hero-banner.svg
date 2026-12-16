@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="GEO Content Workbench Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042F2E"/>
+      <stop offset="52%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="82%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="85%" r="36%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow1)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow2)"/>
+  <rect x="1.5" y="1.5" width="1277" height="397" rx="22.5" fill="none" stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Top Pill Badge -->
+  <rect x="72" y="54" width="418" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.10" stroke="#6EE7B7" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="96" cy="71" r="5" fill="#34D399"/>
+  <text x="112" y="76" fill="#D1FAE5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.8">OPEN SOURCE · APACHE-2.0 · LOCAL-FIRST GEO WORKBENCH</text>
+
+  <!-- Title -->
+  <text x="72" y="156" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="56" font-weight="800" letter-spacing="-0.8">GEO Content Workbench</text>
+
+  <!-- Subtitle CN & EN -->
+  <text x="72" y="206" fill="#ECFDF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="600">本地优先的企业内容生产与 AI 搜索（GEO）引用观测工作台</text>
+  <text x="72" y="238" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400">Evidence-led Enterprise Knowledge → Fact Check → Human-Controlled Publishing → Repeatable AI Search Citation Audit</text>
+
+  <!-- Feature Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">
+    <rect x="72" y="286" width="232" height="52" rx="12" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="96" y="317" fill="#FFFFFF">01  企业知识库按画像隔离</text>
+
+    <rect x="322" y="286" width="232" height="52" rx="12" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="346" y="317" fill="#FFFFFF">02  事实核查与来源可溯源</text>
+
+    <rect x="572" y="286" width="232" height="52" rx="12" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="596" y="317" fill="#FFFFFF">03  人工审核门禁防黑盒</text>
+
+    <rect x="822" y="286" width="262" height="52" rx="12" fill="#10B981" fill-opacity="0.28" stroke="#6EE7B7" stroke-opacity="0.55"/>
+    <text x="846" y="317" fill="#ECFDF5">04  AI 搜索引用分窗口复测</text>
+  </g>
+
+  <!-- Right decorative node graphic -->
+  <g transform="translate(1118, 128)" opacity="0.9">
+    <rect x="0" y="0" width="94" height="94" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="47" cy="47" r="24" fill="none" stroke="#34D399" stroke-width="2.5"/>
+    <circle cx="47" cy="47" r="9" fill="#34D399"/>
+    <line x1="47" y1="14" x2="47" y2="23" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="47" y1="71" x2="47" y2="80" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="14" y1="47" x2="23" y2="47" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="71" y1="47" x2="80" y2="47" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

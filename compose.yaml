@@ -1,0 +1,90 @@
+services:
+  control:
+    build:
+      context: .
+      dockerfile: containers/control.Dockerfile
+    env_file:
+      - ${GEO_WORKBENCH_ENV_FILE:-.env}
+    environment:
+      TAX_AGENTS_HOST: 127.0.0.1
+      TAX_AGENTS_PORT: 8788
+      TAX_AGENTS_PROJECT_ROOT: /app/backend
+      TAX_AGENTS_DB_PATH: /data/state.db
+      TAX_AGENTS_ARTIFACT_ROOT: /data/artifacts
+      TAX_AGENTS_MODEL_SETTINGS_PATH: /data/model_settings.json
+      TAX_AGENTS_DATA_ROOT: /data
+      TAX_AGENTS_KB_ROOT: /data/knowledge
+      TAX_AGENTS_PROFILES_ROOT: /profiles
+      TAX_AGENTS_GEO_BASE_URL: http://127.0.0.1:8013
+      TAX_AGENTS_BROWSER_EXECUTION_ENABLED: "0"
+      TAX_AGENTS_WORKFLOW_VARIANT: community
+      TAX_AGENTS_SESSION_BOOTSTRAP_MODE: local
+      TAX_AGENTS_ALLOWED_HOSTS: localhost,127.0.0.1,control
+      TAX_AGENTS_GEO_SYNC_EXECUTION_MODE: real
+    ports:
+      - "127.0.0.1:5174:5174"
+    volumes:
+      - control-data:/data
+      - profile-data:/profiles
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+  geo-api:
+    build:
+      context: .
+      dockerfile: containers/geo.Dockerfile
+    network_mode: "service:control"
+    depends_on:
+      - control
+    environment:
+      GEO_WORKFLOW_VARIANT: community
+      GEO_BRIDGE_API_TOKEN: ${TAX_AGENTS_GEO_INTERNAL_TOKEN:?initialize .env first}
+      GEO_BRIDGE_ALLOWED_HOSTS: 127.0.0.1,localhost
+      GEO_ALLOW_UNAUTHENTICATED_LOCAL_API: "0"
+      GEO_DATABASE_PATH: /data/geo.db
+      GEO_BRAND_PROFILE_PATH: /profiles/general/profile.json
+    command:
+      - uvicorn
+      - app.main:create_app
+      - --factory
+      - --host
+      - 127.0.0.1
+      - --port
+      - "8013"
+    volumes:
+      - geo-data:/data
+      - profile-data:/profiles:ro
+    healthcheck:
+      test: [CMD, python, -c, "import os, urllib.request; request = urllib.request.Request('http://127.0.0.1:8013/api/integrations/content/health', headers={'X-GEO-Bridge-Token': os.environ['GEO_BRIDGE_API_TOKEN']}); urllib.request.urlopen(request, timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: containers/frontend.Dockerfile
+    network_mode: "service:control"
+    depends_on:
+      control:
+        condition: service_healthy
+      geo-api:
+        condition: service_healthy
+    environment:
+      VITE_BACKEND_TARGET: http://127.0.0.1:8788
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:5174/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  control-data:
+  geo-data:
+  profile-data:

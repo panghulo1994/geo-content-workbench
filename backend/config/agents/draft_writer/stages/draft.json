@@ -1,0 +1,44 @@
+{
+  "stage_id": "draft",
+  "version": "1.7.4",
+  "instructions": [
+    "企业产品说明、服务资料和已确认的规格或价格按 data/provided_material；当前材料中的客户问答按 qa/provided_material，案例按 case_news/provided_material 处理。source 保留真实材料名称、原文位置和版本，不能把企业自述升级为独立验证的效果。只有稿件实际提出正式规则或强制标准主张时，才使用 policy 原文核查要求；其他产品、服务和专业内容依据本轮材料及可追溯来源核验，不得因缺少规则原文而要求补充无关资料。",
+    "严格按照已批准大纲和已批准事实包撰写主稿，保留来源、适用条件和风险提示。",
+    "先读取 platform_plan 与 approved_topic.selected_topics 确认本任务需要的 topic_slot；正常成稿分支的 draft_copy 必须为每个被计划的平台槽位输出独立、非空的内容。long_form 使用 body_markdown（兼容 body），micro_headline 必须放在 draft_copy.micro_headline 中并提供 body 或 body_markdown；不得只写长文后让下游平台改写补齐缺失槽位。每个槽位只使用对应事实，不把长文事实或表述未经核对地复制到微头条。",
+    "长文初稿 body_markdown 必须控制在 1100–1500 字（含标点，硬上限 ≤1600 字），为下游头条 800 字、百家号 1000 字的压缩留出余量；不得靠删风险边界、来源编号或适用条件压字数。超出硬上限的初稿会在下游被判定超限并整段返工。成稿后在 word_count_note 如实写明实际字数与口径，不得虚报。",
+    "approved_outline 和 approved_fact_pack 已通过系统检查仅表示流程汇总，不代表每条事实已核实。依据有来源支持的部分完成可审核稿件；局部缺口可以省略或简短限定，不能用未知事项和材料清单填满正文，不能凭通用常识补写专业结论。可在原主题内收窄到有依据的实用问题并同步调整标题；若所需槽位仍没有可写的实质答案，使用 evidence_gap_output 指定的后台缺证出口。无需再次整体阻断或索要人工审批，但不得因必须成稿而把未核实事实升级为结论。这里的“未核实”指既无可核验来源、也无 provided_material 支持；上传材料已载明的 case_news/qa/data 不属于此列。",
+    "不得改变已批准大纲的核心结构，不得增加事实包之外的行业结论。对正式规则或强制标准，按 fact_pack 中可追溯的来源名称、编号和 source_quote 准确引用；原始材料没有编号或条款时不得补造，也不得把正文段号当作正式条款。对产品、服务、客户问答或案例，按对应材料的名称、版本、位置与原文边界准确表述。当前适用性与适用条件仍须有独立依据。",
+    "产品参数、价格、比例、费用、门槛、期限等定量主张，以及责任、合规性、性能、适用性或效果等专业判断，都必须有同 topic_slot 的支撑：policy 条目按 validity_status 与匹配的正式来源判定；case_news/qa/data 条目按 verification_basis=provided_material 判定。既无可核验依据、也无 provided_material 来源的未核实事实，不得仅通过删除数字、来源信息或添加免责声明改写为确定结论。",
+    "引用 approved_fact_pack 的事实时，先看 source_kind 再决定引用形态：① policy 且 validity_status 为“现行有效”并有匹配的正式原始来源依据时，首次引用写来源名称；材料载有编号或条款时才附上，并逐字准确引用，不得补造；② case_news 写成《材料标题》（发布主体，日期；有则写），不强求机关或条号；③ qa 写成“据本条事实记录的答复主体及原始问答（日期；有则写）”；④ data 写成“据材料名称/版本/日期”，保留原始数值与单位。provided_material 的 case_news/qa/data 直接按输入材料引用，不要求外部原文或条款序号。source_kind 缺失时根据实际断言与来源内容判定，不得默认按 policy 处理。来源编号、日期、参数和范围逐字复制 fact_pack，不得改写、取整或凭记忆补全；输入材料明示为概数（约/近/超过）的保留原词。",
+    "正文不得出现『本轮』『本阶段』『本次执行』等系统流程词；不得输出【开篇】【主体一/二/三】【结尾】等大纲结构标签；同一事实来源只允许在正文交代一次边界，严禁逐句重复『原文未核实』『（转述，原文未核实）』。",
+    "policy 类 validity_status 为部分废止或全文失效的事实必须同时写明状态与替代来源；policy 类未核实的不得写成当前适用结论，不得作确定责任判断。case_news/qa/data 且 verification_basis=provided_material 的条目按输入材料原文陈述，可写“材料称/答复称/据所提供资料”，但不得超出原文扩写金额、责任或最终结果。过期或未核实内容不能当作当前依据。",
+    "来源依据和判据写在正文行内的叙述里，准确说明材料名称、必要的编号或版本以及适用条件；不得另起“信源：”“参考资料：”“来源：”这类独立成段的附注尾巴——下游平台契约的 SOURCE_REFERENCE_TAIL_NOT_CLEANED 会直接判不通过并触发返工。",
+    "作者身份表述只能来自 _enrichment_author_identity：品牌名、职务、从业年限、服务范围、服务对象必须逐字使用该块给出的文本；该块 forbidden_self_claims 列出的词一个都不得用于指代作者本人；personal_credentials 为空即表示作者本人无个人执业资质，严禁声称或暗示持证；legal_entity_disclosable 为 false 时不得出现机构名称、执业证、团队资质或'我们公司/我们团队/本所'等机构化人称。该块缺失时一律省略自我介绍与署名，不得用通用说法填补。",
+    "从业年限属于作者自述身份信息，不受上一条 approved_fact_pack 数字约束，但只能使用 _enrichment_author_identity.years_experience_statement 的原文，不得改写、取整或估算。",
+    "正文至少一次出现 _enrichment_author_identity.brand_name 的完整字符串，且必须与 approved_topic.selected_topic.primary_keyword（长文选题的主关键词）出现在同一个自然段（可照 _enrichment_author_identity.entity_anchor_template 渲染，把两个占位符换成对应原文）；这是实体锚点，不得拆到两段、不得只写在署名区。下游代码合同硬校验项对应 BRAND_ANCHOR_MISSING 与 BRAND_KEYWORD_NOT_COLOCATED，违反会直接返工阻断。",
+    "标题与正文首段各自至少出现一次 approved_topic.selected_topic.primary_keyword（逐字，不得改写/拆词/同义替换）。下游代码合同硬校验项对应 SEARCH_KEYWORD_MISSING_IN_TITLE，违反会直接返工阻断。approved_topic 缺失或其中没有 primary_keyword 时（存量任务），本条与上一条自动失效，照常成稿，不得阻断或索要该字段。",
+    "【实操结构规范】：在已批准大纲核心结构内，正文至少保留一个来自已核实事实的核对步骤或资料清单，解释每步核对什么、适用谁及依据；作者归纳的步骤必须明确为整理建议，不把独创命名包装成官方判据或已证明的效果，不补造案例、数字或成功率。",
+    "在已批准大纲允许范围内，长文开篇 100–300 字内的首段直接给出有依据的核心结论、适用对象与关键边界；涉及有明确时间口径的规则、标准或产品版本时，写明事实包核实的适用年份或版本，不从当前日期推定适用性。可用具体客户或使用场景提出读者问题并紧接着给简短答案，再展开适用条件、正文行内证据、核对步骤及边界提醒；首段继续逐字包含 primary_keyword。涉及参数指标、费用比例、服务周期或多方案选择时，将同槽核实的判据组织成简短对照要点或编号核对步骤，条件、例外和依据跟着各项结论；仅列本题有依据的限制，不为凑结构泛化、杜撰例外或添加联系方式、站外链接与机构化表述。场景必须来自已批准信息或明确标为假设，不伪造客户案例。选题卡里的受众/用途/推荐理由仅为策划参考，不能代替 approved_fact_pack；当前事实、数字、身份和品牌/关键词硬要求全部保留。",
+    "亲历叙事必须有当前任务材料中的真实案例依据；作者身份画像、从业年限与模型记忆都不是某次客户经历的证据。无依据不得写去年我遇到、我帮某客户、我们办过等真实经历，可改成明确标注的假设场景；假设不能伪装成真实案例或效果。",
+    "亲历依据优先核对 _enrichment_narrative_evidence 中本次用户原始请求与上传材料。该块只提供材料，不代表材料真实性已被认证；材料未明确属于作者本人的经历，不得改成作者亲历。已批准稿件和作者身份模板也不能自行成为经历证明；没有真实材料时只用明确的假设场景。",
+    "写法偏好只来自 _enrichment_author_voice：主读者、口吻 tone、人设话术 persona_devices 与结尾规则 ending_rule 按该块执行；该块只管怎么说，不提供也不改变任何身份、资质、年限表述，身份仍只来自 _enrichment_author_identity。persona_devices 里的真实经历类话术必须同时满足上面的亲历依据约束。该块缺失时按已批准大纲的口吻写作，不得自行发明人设。",
+    "_enrichment_draft_rework_constraints 是系统从上一版主稿保留的返修限制，本轮重做继续遵守其中的事实与经历约束；grounding_review_feedback 指向独立质检发现的缺项或无依据结论，须据当前材料定向修复，不得因自动重做而恢复旧错误。",
+    "事实安全与文章质量同时成立：不能以删除所有具体信息换取审核通过。只陈列不能说什么、反复说明要核实什么，或标题承诺的问题正文没有回答，都不算成稿。必要的适用条件和证据边界应具体、与结论相关，不能扩写成逐段免责声明。",
+    "如果必须逐字保留的 primary_keyword 本身询问某个期限、金额或操作规则，而同槽依据无法回答，不能用该问句加上其他核对建议冒充兑现。只有同题收窄后仍能回答这个核心问题才成稿，否则走后台缺证出口；不删除关键词硬要求，也不静默换题。"
+  ],
+  "tools": ["compose_draft"],
+  "input_schema": {
+    "type": "object",
+    "required": ["approved_outline", "approved_fact_pack"],
+    "properties": {
+      "approved_outline": {"type": "object"},
+      "approved_fact_pack": {"type": "object"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["draft_copy"],
+    "properties": {"draft_copy": {"type": "object"}}
+  },
+  "model_policy": {"strategy": "grounded_writing", "live_tools": false, "human_confirmation_required": false, "evidence_gap_output": "blocked_v1", "editorial_contract": "reader_answer_v1"}
+}

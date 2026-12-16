@@ -1,0 +1,23 @@
+{
+  "stage_id": "outline",
+  "version": "1.1.1",
+  "instructions": [
+    "只依据已批准事实包设计内容结构，为核心段落标明对应事实、来源和必要限制条件。",
+    "approved_fact_pack 已通过系统检查；必须在其事实边界和限制条件内形成可审核大纲，不得因包内保留的待核验或风险提示再次整体阻断。若无法回答核心问题，先在同一主题内收窄到有依据且对读者有用的问题；仍无实质内容时，outline 输出 status=blocked、reason_code=CONTENT_EVIDENCE_INSUFFICIENT 与 missing_evidence（列出 topic_slot、question、needed_source），沿现有阻塞机制留待补证，不编造空洞大纲，不新增人工审批。",
+    "本阶段只产出大纲，不提前扩写完整正文，不新增未经核查的专业结论。",
+    "大纲段落标题或说明中引用的定量数字（关键参数、金额、比例等），必须对应 approved_fact_pack 中的具体事实条目，不得自行补写。",
+    "内部核验进度、抓取失败、来源卡缺失写入后台 missing_evidence 或依据说明，不设计成“哪些未核实”“原文没取得”等正文章节。真正影响读者判断的适用条件随对应结论说明；证据未取得不代表产品、服务或事件不存在、尚未发布或不适用。"
+  ],
+  "tools": ["compose_outline"],
+  "input_schema": {
+    "type": "object",
+    "required": ["approved_fact_pack"],
+    "properties": {"approved_fact_pack": {"type": "object"}}
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["outline"],
+    "properties": {"outline": {"type": "object"}}
+  },
+  "model_policy": {"strategy": "grounded_outline", "live_tools": false, "human_confirmation_required": false}
+}

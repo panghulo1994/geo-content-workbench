@@ -1,0 +1,178 @@
+/* ── 主题变量：浅色（默认，科技感浅色工作台） ─────────────────── */
+:root {
+  --brand-canvas: 243, 245, 244;        /* #F3F5F4 */
+  --brand-surface: 255, 255, 255;
+  --brand-elevated: 250, 251, 250;
+  --brand-subtle: 236, 240, 238;
+  --brand-inverted: 11, 15, 14;
+  --brand-primary: 20, 24, 26;
+  --brand-secondary: 74, 82, 78;
+  --brand-tertiary: 99, 110, 105;
+  --brand-faint: 132, 143, 137;
+  --brand-ink: 15, 20, 18;
+  --brand-teal: 11, 138, 95;
+  --brand-teal-hover: 8, 113, 81;
+  --brand-teal-light: 16, 185, 129;
+  --brand-teal-subtle: 232, 246, 239;
+  --brand-teal-soft: 207, 237, 222;
+  --brand-amber: 180, 83, 9;
+  --brand-amber-subtle: 254, 244, 228;
+  --brand-red: 220, 38, 38;
+  --brand-red-subtle: 253, 236, 236;
+  --brand-held: 71, 85, 105;
+  --brand-held-subtle: 241, 245, 249;
+  --brand-line: 228, 233, 230;
+  --brand-border-strong: 203, 213, 208;
+  --brand-dark-surface: 18, 22, 20;
+  --brand-dark-border: 35, 42, 38;
+  --brand-glow: 16, 185, 129;
+  --brand-glass-line: 255, 255, 255;
+  color-scheme: light;
+}
+
+/* ── 主题变量：深色（深空墨绿 + 青绿高光） ────────────────────── */
+[data-theme='dark'] {
+  --brand-canvas: 6, 10, 9;
+  --brand-surface: 15, 21, 19;
+  --brand-elevated: 21, 29, 26;
+  --brand-subtle: 27, 38, 34;
+  --brand-inverted: 5, 9, 8;
+  --brand-primary: 231, 239, 235;
+  --brand-secondary: 162, 176, 168;
+  --brand-tertiary: 138, 153, 145;
+  --brand-faint: 102, 116, 108;
+  --brand-ink: 236, 242, 239;
+  --brand-teal: 23, 196, 140;
+  --brand-teal-hover: 52, 211, 153;
+  --brand-teal-light: 45, 212, 191;
+  --brand-teal-subtle: 11, 38, 30;
+  --brand-teal-soft: 14, 52, 41;
+  --brand-amber: 245, 158, 11;
+  --brand-amber-subtle: 45, 32, 11;
+  --brand-red: 248, 113, 113;
+  --brand-red-subtle: 50, 23, 23;
+  --brand-held: 148, 163, 184;
+  --brand-held-subtle: 30, 41, 59;
+  --brand-line: 33, 43, 39;
+  --brand-border-strong: 47, 61, 55;
+  --brand-dark-surface: 24, 32, 29;
+  --brand-dark-border: 47, 60, 54;
+  --brand-glow: 45, 212, 191;
+  --brand-glass-line: 255, 255, 255;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: rgb(var(--brand-canvas));
+    color: rgb(var(--brand-primary));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: 0;
+    min-height: 100vh;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(var(--brand-teal), 0.22);
+    color: rgb(var(--brand-teal));
+  }
+}
+
+/* 决策视窗模式：收折底层工程耗时账本，保留全部人工门禁与业务预览 */
+[data-focus-mode='executive'] .focus-engineering-ledger {
+  display: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(32px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Custom Scrollbar for IDE Layout */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(var(--brand-ink), 0.16);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--brand-ink), 0.28);
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(0.97); }
+}
+
+@keyframes optic-stream {
+  0% { background-position: 200% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 14px -2px rgba(var(--brand-glow), 0.35); }
+  50% { box-shadow: 0 0 26px 2px rgba(var(--brand-glow), 0.55); }
+}
+
+@keyframes connector-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.animate-optic-flow {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--brand-ink), 0.06) 0%,
+    rgb(var(--brand-teal)) 40%,
+    rgb(var(--brand-teal-light)) 50%,
+    rgb(var(--brand-teal)) 60%,
+    rgba(var(--brand-ink), 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: optic-stream 2.2s infinite linear;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2.4s infinite ease-in-out;
+}
+
+/* 里程碑当前节点：发光脉冲 */
+.stage-node-current {
+  animation: glow-pulse 2.2s infinite ease-in-out;
+}
+
+/* 正在执行的里程碑连线：能量流动 */
+.stage-connector-active {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--brand-teal), 0.25),
+    rgb(var(--brand-teal)),
+    rgba(var(--brand-teal), 0.25)
+  );
+  background-size: 200% 100%;
+  animation: connector-flow 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-node-current,
+  .stage-connector-active {
+    animation: none;
+  }
+}

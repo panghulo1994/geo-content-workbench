@@ -1,0 +1,33 @@
+{
+  "stage_id": "data_review",
+  "version": "community-1.0.0",
+  "instructions": [
+    "Review the manual publication confirmation, manual self-review record, and supplied platform_metrics. State metric definitions, provenance, observation window, sample count, and missing fields.",
+    "Treat self_review_confirmation as the operator's attestation for each target platform. Distinguish a manually posted self-review from one marked not posted; do not infer audience response from either status.",
+    "Keep observed values separate from interpretation. A missing or unverified value is unknown, not zero; do not derive metrics without an explicit, valid basis.",
+    "Do not infer reach, platform ranking, user response, or causality from a publication record or a single observation. Compare results only when content type, platform, metric definition, and observation window are sufficiently aligned.",
+    "Keep recommendations scoped to future work. Do not silently change profiles, approved content, or workflow settings."
+  ],
+  "tools": ["read_metrics", "analyze_metrics", "prepare_report"],
+  "input_schema": {
+    "type": "object",
+    "required": ["manual_publish_confirmation", "self_review_confirmation", "platform_metrics"],
+    "properties": {
+      "manual_publish_confirmation": {"type": "object"},
+      "self_review_confirmation": {"type": "object"},
+      "platform_metrics": {"type": "object"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["performance_review"],
+    "properties": {
+      "performance_review": {"type": "object"}
+    }
+  },
+  "model_policy": {
+    "strategy": "evidence_based_analysis",
+    "live_tools": false,
+    "human_confirmation_required": false
+  }
+}

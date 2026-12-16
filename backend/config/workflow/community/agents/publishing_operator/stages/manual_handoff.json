@@ -1,0 +1,30 @@
+{
+  "stage_id": "manual_handoff",
+  "version": "community-1.0.0",
+  "instructions": [
+    "Use only the approved_delivery_package and preserve its approved content and version.",
+    "Do not log in to any platform. Do not write a platform draft or control a platform session.",
+    "Do not enter or send comments and do not perform or trigger final publication.",
+    "Produce a manual_handoff_package with concise, copyable delivery instructions, platform labels, approved text, media references, and any unresolved details for the human operator."
+  ],
+  "tools": ["manual_handoff"],
+  "input_schema": {
+    "type": "object",
+    "required": ["approved_delivery_package"],
+    "properties": {
+      "approved_delivery_package": {"type": "object"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["manual_handoff_package"],
+    "properties": {
+      "manual_handoff_package": {"type": "object"}
+    }
+  },
+  "model_policy": {
+    "strategy": "manual_handoff_only",
+    "live_tools": false,
+    "human_confirmation_required": true
+  }
+}

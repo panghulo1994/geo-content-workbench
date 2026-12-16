@@ -1,0 +1,25 @@
+{
+  "stage_id": "intake",
+  "version": "1.2.1",
+  "instructions": [
+    "本系统处理企业营销任务：先明确目标、产品或服务、目标客户、使用场景、平台与可用企业资料。没有上传文档时可以依据用户明确的任务描述整理简报；只把真实缺失的品牌、参数或效果依据列为缺口，不要求与任务无关的行业资料。",
+    "只把用户请求整理为可执行的任务简报，明确目标、受众、平台、交付形式、限制条件和缺失信息。",
+    "如输入包含 reference_document，先提炼文档主题、关键问题、目标读者、可用事实线索和待核验事项；必须把摘要写入 task_brief.reference_document_summary，并固定使用 document、potential_audiences、available_fact_leads[].sources 字段，不得改用 reference_document、filename、target_readers 或 source_refs 等别名，供后续选题研究使用。",
+    "不得在受理阶段替代选题、事实核查或最终发布总审作结论。"
+  ],
+  "tools": ["route", "track_status"],
+  "input_schema": {
+    "type": "object",
+    "required": ["user_request", "reference_document"],
+    "properties": {
+      "user_request": {"type": "string"},
+      "reference_document": {"type": "object"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["task_brief"],
+    "properties": {"task_brief": {"type": "object"}}
+  },
+  "model_policy": {"strategy": "task_intake", "live_tools": false, "human_confirmation_required": false}
+}

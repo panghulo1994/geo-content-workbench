@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="GEO Content Workbench Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="350" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700">端到端闭环工作流 · End-to-End Evidence-Led GEO Pipeline</text>
+  <text x="1164" y="42" text-anchor="end" fill="#0F766E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Local-First · Docker Compose · Human-in-the-Loop</text>
+
+  <!-- 5 Stage Cards -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Stage 1 -->
+    <rect x="36" y="74" width="204" height="162" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="36" y="74" width="204" height="34" rx="14" fill="#ECFDF5"/>
+    <text x="52" y="96" fill="#065F46" font-size="13" font-weight="700">STEP 1 · 企业知识中台</text>
+    <text x="52" y="134" fill="#0F172A" font-size="15" font-weight="700">多画像隔离知识库</text>
+    <text x="52" y="160" fill="#475569" font-size="12.5">• 产品手册 / 案例 / 参数表</text>
+    <text x="52" y="182" fill="#475569" font-size="12.5">• 本地切片检索 + RAG 对话</text>
+    <text x="52" y="204" fill="#475569" font-size="12.5">• 数据 100% 留存本机卷</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="242" y1="155" x2="266" y2="155" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Stage 2 -->
+    <rect x="270" y="74" width="204" height="162" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="270" y="74" width="204" height="34" rx="14" fill="#ECFDF5"/>
+    <text x="286" y="96" fill="#065F46" font-size="13" font-weight="700">STEP 2 · 选题与核查</text>
+    <text x="286" y="134" fill="#0F172A" font-size="15" font-weight="700">来源绑定与事实基线</text>
+    <text x="286" y="160" fill="#475569" font-size="12.5">• 选题关联受众与真实资料</text>
+    <text x="286" y="182" fill="#475569" font-size="12.5">• 每条声明留存 URL 与时效</text>
+    <text x="286" y="204" fill="#475569" font-size="12.5">• 无法核实项标为待确认</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="476" y1="155" x2="500" y2="155" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Stage 3 -->
+    <rect x="504" y="74" width="204" height="162" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="504" y="74" width="204" height="34" rx="14" fill="#ECFDF5"/>
+    <text x="520" y="96" fill="#065F46" font-size="13" font-weight="700">STEP 3 · 创作与质检</text>
+    <text x="520" y="134" fill="#0F172A" font-size="15" font-weight="700">多平台适配与数值校验</text>
+    <text x="520" y="160" fill="#475569" font-size="12.5">• 基于已核事实生成初稿</text>
+    <text x="520" y="182" fill="#475569" font-size="12.5">• 算术 / 单位一致性检查</text>
+    <text x="520" y="204" fill="#475569" font-size="12.5">• 保留修订差异与审校记录</text>
+
+    <!-- Arrow 3->4 -->
+    <line x1="710" y1="155" x2="734" y2="155" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Stage 4 -->
+    <rect x="738" y="74" width="204" height="162" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="738" y="74" width="204" height="34" rx="14" fill="#FEF3C7"/>
+    <text x="754" y="96" fill="#92400E" font-size="13" font-weight="700">STEP 4 · 人工交付门禁</text>
+    <text x="754" y="134" fill="#0F172A" font-size="15" font-weight="700">人控发布与链接登记</text>
+    <text x="754" y="160" fill="#475569" font-size="12.5">• 一键复制成稿人工发布</text>
+    <text x="754" y="182" fill="#475569" font-size="12.5">• 登记公开 URL 与发布时间</text>
+    <text x="754" y="204" fill="#475569" font-size="12.5">• 零账号托管 / 零黑盒外发</text>
+
+    <!-- Arrow 4->5 -->
+    <line x1="944" y1="155" x2="968" y2="155" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Stage 5 -->
+    <rect x="972" y="74" width="192" height="162" rx="14" fill="#064E3B" stroke="#065F46" stroke-width="1.5"/>
+    <rect x="972" y="74" width="192" height="34" rx="14" fill="#047857"/>
+    <text x="988" y="96" fill="#ECFDF5" font-size="13" font-weight="700">STEP 5 · GEO 复测闭环</text>
+    <text x="988" y="134" fill="#FFFFFF" font-size="15" font-weight="700">AI 搜索引用证据追踪</text>
+    <text x="988" y="160" fill="#D1FAE5" font-size="12.5">• 固定问题 + 模型协议</text>
+    <text x="988" y="182" fill="#D1FAE5" font-size="12.5">• 区分提及 / 引用 / 推荐</text>
+    <text x="988" y="204" fill="#D1FAE5" font-size="12.5">• D0 基线 vs 后续窗口复测</text>
+  </g>
+
+  <!-- Feedback Loop Arrow -->
+  <path d="M 1068 238 L 1068 292 L 372 292 L 372 242" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-muted)"/>
+  <rect x="526" y="274" width="388" height="34" rx="17" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="720" y="296" text-anchor="middle" fill="#065F46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600">GEO 复测归因数据回流 → 指导下一轮选题与事实补强</text>
+</svg>

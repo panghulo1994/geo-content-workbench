@@ -1,0 +1,49 @@
+{
+  "public_contract": {
+    "section_id": "public_contract",
+    "title": "Evidence and publication contract",
+    "source_headings": ["Evidence, scope, and publication contract"]
+  },
+  "agents": {
+    "orchestrator": {
+      "section_id": "agent.orchestrator",
+      "title": "Workflow orchestration",
+      "source_headings": ["Task intake and recovery"]
+    },
+    "topic_knowledge": {
+      "section_id": "agent.topic_knowledge",
+      "title": "Profile, knowledge, and topic research",
+      "source_headings": ["Business profile and knowledge sources", "Topic research"]
+    },
+    "fact_checker": {
+      "section_id": "agent.fact_checker",
+      "title": "Source and claim review",
+      "source_headings": ["Claim and source review"]
+    },
+    "draft_writer": {
+      "section_id": "agent.draft_writer",
+      "title": "Draft writing",
+      "source_headings": ["Outline and draft"]
+    },
+    "platform_editor": {
+      "section_id": "agent.platform_editor",
+      "title": "Platform adaptation",
+      "source_headings": ["Platform adaptation"]
+    },
+    "quality_reviewer": {
+      "section_id": "agent.quality_reviewer",
+      "title": "Quality review",
+      "source_headings": ["Copy review"]
+    },
+    "publishing_operator": {
+      "section_id": "agent.publishing_operator",
+      "title": "Manual handoff and publication",
+      "source_headings": ["Manual handoff and publication"]
+    },
+    "data_analyst": {
+      "section_id": "agent.data_analyst",
+      "title": "Performance review and learning",
+      "source_headings": ["Measurement and learning"]
+    }
+  }
+}

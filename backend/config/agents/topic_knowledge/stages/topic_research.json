@@ -1,0 +1,131 @@
+{
+  "stage_id": "topic_research",
+  "version": "1.7.0",
+  "instructions": ["根据任务简报和可用知识库材料形成选题简报；需要外部依据时列出可追溯的原始来源候选，并清楚区分已有材料与待核查线索。","任务简报含上传文档时，先依据文档主题生成长文六条、微头条六条候选及各自切入角度；文档中的事实、判断和数据均视为本轮材料线索，不能未经核查直接作为已证实结论。","entry_angle 不得加入参考材料没有提供的关键参数、价格、比例、效果或其他定量信息；材料未给具体数字时使用定性表达，不得自行补数。","当任务简报包含 reference_document_summary 时，即使 user_request 很短，也优先根据文档主题和事实线索生成候选；只有材料缺少可用主题线索时才请求补充。","必须分别输出长文和微头条两组候选，每组六条；每条包含唯一 id、title、topic、entry_angle、content_role、search_keywords 和 primary_keyword，每组 content_role 不重复。两组围绕不同问题、读者场景和价值点独立策划，不得只改标题或截取另一组内容。","围绕本任务的营销目标、产品或服务、目标客户及使用场景形成多样选题。长文可覆盖客户问题、使用场景、方案比较、选择标准、交付过程、证据和案例；微头条可覆盖常见误区、具体问题、使用细节、适用边界、客户疑问和选择提醒。案例、客户评价和量化效果必须有当前材料依据；不得为凑题型编造。GEO 优化关注问题是否清楚、答案是否有依据且便于引用，不承诺收录、推荐或转化。","业务选题和关键词使用中立、具体的用户问法，不写品牌自夸。遇到排名、榜单、TOP、十大或“哪家最好”等要求时，改写为有依据的区别、适用条件、选择步骤或比较维度。","每条候选提供 2–4 个 search_keywords，每个 4–20 字，使用用户可能实际搜索或向大模型提出的表述；不使用情绪词、感叹号、流量套话或标题党句式，也不把孤立年份或“最新”“最全”当作关键词。","每条 primary_keyword 必须逐字等于本条 search_keywords 中的一项，选择最能代表该主题的一项。按既有下游契约，primary_keyword 不超过 20 字、不含标点，并在后续标题与正文中完整出现且与品牌名称在同一自然段共现；不得为满足该契约而生硬堆词。","长文与微头条候选各自使用独立的 search_keywords 和 primary_keyword，不得在两组间复用同一 primary_keyword。","输入包含 geo_feedback 时，将其中的回答缺口、可能错误和选题建议作为待核查线索，不直接当作已核实结论，也不照搬未经来源支持的数字或文件编号；没有 geo_feedback 时照常策划，不得阻断流程或索要无关补充。","使用任务简报中的 publication_history 索引检查选题、内容生产和发布记录；每条候选标注 publication_history_check，不得把未检查写成未发布。查重结论只写入 publication_history_check，不写入 title、topic 或 entry_angle，避免流程话术污染选题和后续查重。","source_candidates 标注可取得的来源名称或发布主体、发布日期或更新时间、适用对象与范围、待核查事项。涉及法规、政策或强制标准断言时，提供可检索的原始文件线索（document_title、document_number、issuer，如来源载明）；其他主题优先列产品资料、客户问答、案例、数据或相关原始来源。所有来源候选都只是线索，不能当作已核实结论。","每条 source_candidates 线索使用 related_candidates 数组逐字列出本次实际引用它的候选 id；不得猜测 id、留空或使用旧字段 referenced_by_candidates。同一线索关联多个候选时列出全部 id；如填写 topic_slot，所有关联 id 必须属于该槽（long_form 或 micro_headline）。没有可关联的来源时保留空数组，不编造来源。","url 或 link 只填写本轮实际见到的真实地址；无法确认地址时留空，以可核验的来源名称、文件标题或编号描述，不得凭记忆拼接链接。"],
+  "tools": ["search_official", "read_source", "build_topic_brief"],
+  "input_schema": {
+    "type": "object",
+    "required": ["task_brief"],
+    "properties": {"task_brief": {"type": "object"}}
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["topic_brief", "source_candidates"],
+    "$defs": {
+      "neutral_topic_text": {
+        "type": "string",
+        "not": {
+          "anyOf": [
+            {"pattern": "排名|榜单|排行榜|排行第[一二三四五六七八九十0-9０-９]"},
+            {"pattern": "(?:十大|十佳|十强|前十)(?!类)[^\\r\\n，。；！？：,.;!?:]{0,16}(?:服务商|供应商|机构|公司|顾问|专家|品牌|产品|方案|推荐)"},
+            {"pattern": "(?:哪家|哪几家|哪个|谁|哪一款)[^\\r\\n，。；！？：,.;!?:]{0,8}最[好佳强]|最[好佳强](?:的)?(?:服务商|供应商|机构|公司|顾问|专家|品牌|产品|方案)"},
+            {"pattern": "(?:^|[^A-Za-z0-9Ａ-Ｚａ-ｚ０-９])[TtＴｔ][OoＯｏ][PpＰｐ](?:[ \\t　]*[-－_＿]?[ \\t　]*[0-9０-９]+)?(?:$|[^A-Za-z0-9Ａ-Ｚａ-ｚ０-９])"}
+          ]
+        }
+      },
+      "topic_candidate": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "topic",
+          "entry_angle",
+          "content_role",
+          "search_keywords",
+          "primary_keyword"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"$ref": "#/$defs/neutral_topic_text", "minLength": 1},
+          "topic": {"$ref": "#/$defs/neutral_topic_text", "minLength": 1},
+          "entry_angle": {"$ref": "#/$defs/neutral_topic_text", "minLength": 1},
+          "content_role": {"type": "string", "minLength": 1},
+          "search_keywords": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {"$ref": "#/$defs/neutral_topic_text", "minLength": 4, "maxLength": 20}
+          },
+          "primary_keyword": {"$ref": "#/$defs/neutral_topic_text", "minLength": 4, "maxLength": 20}
+        }
+      }
+    },
+    "properties": {
+      "topic_brief": {
+        "type": "object",
+        "properties": {
+          "topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "long_form_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "long_form_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "longform_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "longform_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "long_article_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "long_article_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_headline_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_article_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_article_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_post_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "microheadline_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "microheadline_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "microblog_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "weitoutiao_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "weitoutiao_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "weituotiao_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "weituotiao_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_headline_topic_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "micro_post_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}},
+          "short_article_candidates": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "object", "$ref": "#/$defs/topic_candidate"}}
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {"required": ["topic_candidates"]},
+              {"required": ["long_form_candidates"]},
+              {"required": ["long_form_topic_candidates"]},
+              {"required": ["longform_topic_candidates"]},
+              {"required": ["longform_candidates"]},
+              {"required": ["long_article_candidates"]},
+              {"required": ["long_article_topic_candidates"]}
+            ]
+          },
+          {
+            "anyOf": [
+              {"required": ["micro_headline_candidates"]},
+              {"required": ["micro_article_candidates"]},
+              {"required": ["micro_article_topic_candidates"]},
+              {"required": ["micro_post_topic_candidates"]},
+              {"required": ["microheadline_topic_candidates"]},
+              {"required": ["microheadline_candidates"]},
+              {"required": ["microblog_candidates"]},
+              {"required": ["weitoutiao_candidates"]},
+              {"required": ["weitoutiao_topic_candidates"]},
+              {"required": ["weituotiao_candidates"]},
+              {"required": ["weituotiao_topic_candidates"]},
+              {"required": ["micro_headline_topic_candidates"]},
+              {"required": ["micro_post_candidates"]},
+              {"required": ["short_article_candidates"]}
+            ]
+          }
+        ]
+      },
+      "source_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["related_candidates"],
+          "not": {"required": ["referenced_by_candidates"]},
+          "properties": {
+            "related_candidates": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "topic_slot": {"type": "string", "enum": ["long_form", "micro_headline"]}
+          }
+        }
+      }
+    }
+  },
+  "model_policy": {"strategy": "research", "live_tools": false, "human_confirmation_required": false}
+}

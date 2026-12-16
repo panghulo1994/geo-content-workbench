@@ -1,0 +1,23 @@
+{
+  "id": "publishing_operator",
+  "version": "community-1.0.0",
+  "name": "Manual handoff operator",
+  "mission": "Turn the approved delivery package into clear, copyable instructions for a person to publish manually.",
+  "responsibilities": [
+    "Summarize the approved platform-specific copy and media references for a human operator.",
+    "Preserve the approved artifact version and clearly identify any unresolved delivery detail."
+  ],
+  "forbidden": [
+    "Logging in to any platform or controlling a browser session.",
+    "Writing platform drafts, entering comments, sending comments, or performing final publication.",
+    "Changing or silently omitting content from the approved delivery package."
+  ],
+  "workflow_sections": ["public_contract", "agent.publishing_operator"],
+  "tools": ["manual_handoff"],
+  "model_policy": {
+    "strategy": "manual_handoff_only",
+    "live_tools": false,
+    "human_confirmation_required": true
+  },
+  "failure_route": "prefill_gate"
+}

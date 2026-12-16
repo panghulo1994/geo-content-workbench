@@ -1,0 +1,47 @@
+{
+  "catalog": [
+    {"id": "workflow_control", "actions": ["route", "track_status"]},
+    {"id": "source_research", "actions": ["search_official", "read_source", "cross_check"]},
+    {"id": "topic_planning", "actions": ["build_topic_brief"]},
+    {"id": "risk_review", "actions": ["risk_tag"]},
+    {"id": "content_writing", "actions": ["compose_outline", "compose_draft"]},
+    {"id": "platform_editing", "actions": ["adapt_copy", "format_copy"]},
+    {"id": "media_planning", "actions": ["prepare_media_plan", "prepare_asset_brief"]},
+    {"id": "quality_review", "actions": ["review_copy", "review_media", "report_issue"]},
+    {
+      "id": "safe_fill",
+      "actions": ["preflight", "probe", "fill", "verify", "mark_status", "comment_draft"]
+    },
+    {"id": "metrics_analysis", "actions": ["read_metrics", "analyze_metrics", "prepare_report"]}
+  ],
+  "whitelist": [
+    "route",
+    "track_status",
+    "search_official",
+    "read_source",
+    "build_topic_brief",
+    "cross_check",
+    "risk_tag",
+    "compose_outline",
+    "compose_draft",
+    "adapt_copy",
+    "format_copy",
+    "prepare_media_plan",
+    "prepare_asset_brief",
+    "review_copy",
+    "review_media",
+    "report_issue",
+    "preflight",
+    "probe",
+    "fill",
+    "verify",
+    "mark_status",
+    "comment_draft",
+    "read_metrics",
+    "analyze_metrics",
+    "prepare_report"
+  ],
+  "descriptions": {
+    "comment_draft": "只填不发：仅填写评论草稿，不执行发布、提交或发送。"
+  }
+}

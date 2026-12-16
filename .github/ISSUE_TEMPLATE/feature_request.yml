@@ -1,0 +1,30 @@
+name: 功能建议 / Feature Request
+description: 提交新功能想法、国产模型适配或 GEO 场景需求
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 业务痛点 / Problem statement
+      description: 描述你在内容生产或 GEO 观测中遇到的真实痛点
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望方案 / Proposed solution
+      description: 你希望工作台增加什么能力或交互？
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块 / Area
+      options:
+        - 企业知识库 (Knowledge Base)
+        - 选题与事实核查 (Topic & Fact Check)
+        - 内容创作与质检 (Draft & QA)
+        - GEO 观测与复测报表 (GEO Observation)
+        - Docker 部署与模型接入 (Deployment & LLM)
+        - 文档与示例 (Docs & Demo)

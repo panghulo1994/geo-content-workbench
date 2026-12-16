@@ -1,0 +1,7 @@
+{
+  "same_issue_max_attempts": 2,
+  "default_change_scope": "current_task",
+  "formal_workflow_auto_writeback": false,
+  "live_tools": false,
+  "manual_publish_only": true
+}

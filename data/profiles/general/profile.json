@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "general",
+  "display_name": "My business",
+  "brand_name": "",
+  "brand_keywords": [],
+  "description": "",
+  "audiences": [],
+  "products_services": [],
+  "approved_terms": [],
+  "restricted_claims": [],
+  "content_pillars": [],
+  "knowledge_root": "03_wiki知识卡",
+  "rules_root": "02_rules规则层"
+}

@@ -1,0 +1,77 @@
+{
+  "stage_id": "fact_check",
+  "version": "1.6.4",
+  "instructions": ["企业或产品服务资料、规格、价格和业务数据归入 data/provided_material；当前材料中的客户问答归入 qa/provided_material，案例或公开事件材料归入 case_news/provided_material。source 保留真实材料名称、原文位置和版本；企业自述只能作为企业提供的说法，不能升级为独立验证的效果。非规则类材料的文号、条款、施行日期等字段填“无”；只有断言实际涉及法规、政策或强制标准时，才按正式规则原文核查。","approved_topic.selected_topics 下的 long_form 与 micro_headline 是两个独立选题，必须同时核查；若 selected_topics 缺失，读取 approved_topic.selected_topic 与 approved_topic.micro_headline_topic。","逐条核验选题中的事实性和专业性断言，为每条事实记录来源、发布日期、适用对象或范围、适用时间和限制条件；区分来源原文、企业陈述、分析判断与待验证假设。","fact_pack 与 high_risk_flags 的每一条都标注 topic_slot，取值只能为 long_form 或 micro_headline。两个槽位都至少产出一条 fact_pack 条目；即使某槽位的结论是无法核实，也要记录该结论、证据缺口和对应槽位，不得省略。","fact_pack 每条输出 claim、conclusion、source、publication_date、applicable_subject、applicable_time 和 limitations，供创作与逐平台审核使用。","high_risk_flags 每条输出 claim、level、reason、missing_evidence 和 suggested_action；冲突证据、重要证据缺口和高风险断言分别列出。","不得用模型记忆代替来源，不得删除或弱化高风险事实标记。","fact_pack 的 conclusion、limitations 和 high_risk_flags 的 suggested_action 不得加入来源未明确支持的产品参数、价格、比例、效果或其他定量信息；来源没有具体数值时使用定性描述，不自行补写、推算或换算。","fact_pack 每条按既有字段输出 document_number、article_clause、effective_date、validity_status 和 superseded_by。仅当断言涉及正式规则或强制标准时，依据对应原始文件填写文件编号、条款、明确施行日期和替代关系；核不到时填“未核实”或“无”，不得编造。对不涉及此类规则的事实，document_number、article_clause、effective_date、superseded_by 填“无”；validity_status 保留枚举值“未核实”，并在 limitations 说明规则效力不适用或未评估。不得把发布日期当作施行日期。","quantitative_threshold 只能逐字取自支撑该事实的来源：正式规则断言取已取得的原文；产品参数、价格、范围、案例和数据取 reference_document 或对应原始材料。没有相关门槛或数值时填“无”。不得推算、取整、换算成近似值或删掉单位。","仅对正式规则或强制标准判断 validity_status，不能从发布日期推断现行状态。若输入包含同一文件的 validity_status、validity_evidence、source_url 或抓取时间，应核对文件身份、证据来源与适用范围，并在 limitations 说明状态依据及限制；证据缺失、冲突、过期或无法确认时填“未核实”。非规则类事实不适用规则效力判断，按前述要求记录。效力信息不能替代具体施行日期、适用对象或条件核查。","正式规则断言的证据优先使用 _enrichment_official_clauses.documents 中与断言匹配的原始正文；_enrichment_kb_fact_reference 可用于定位材料，但不能单独支撑原文未载的条款、门槛或结论；source_candidates 始终是待核查线索。编号条款应逐字依据原文；无编号原始材料可引用其正文并在适用字段标明原文未编号。普通业务事实应依据本轮 reference_document、知识库材料、选中卡片或其他实际取得的原始来源，不从线索补写结论。","effective_date 仅在正式材料原文明确记载施行、执行或实施起点时填写；日期必须有原文依据。若精度包含时分，应在 applicable_time 保留。成文或发布日期不能替代施行日期；截止期限应记录在 limitations，不得当作施行日期。原文不完整时不得补写未取得的部分。","_enrichment_official_clauses 缺失或为空时仍照常产出 fact_pack；无法核实的正式规则字段标“未核实”，并在 limitations 写明缺少对应原始证据。不得因缺少规则原文而阻断与规则无关的业务材料核查，也不得索要无关资料。","若存在 _enrichment_topic_source_cards.slots，按 long_form 与 micro_headline 对应的 source_card_id 读取各自材料及 card.evidence.source_references，保留原报告来源、链接和适用边界。card.editorial_hypotheses 是策划建议，reported_status 是来源中的状态描述；卡片关联成功或链接可解析都不等于事实已核实。pending_reasons 中的缺失、非法或不唯一关联按实际证据缺口记录，不补造卡片或来源。子任务可使用已复制的 reference_document 重解析；旧任务缺少卡片时仍按现有材料继续核查。","reference_document 与本轮注入的知识库或来源卡片可作为本轮材料。对其中明确记载的产品信息、客户问答、案例、数据或公开事件，准确注明材料名称、位置和版本，并按原文记录；材料是否能证明更广泛效果或独立事实仍须单独判断。正式规则断言仍按原始文件核查要求处理。","提供的材料只能支持其实际载明的内容。产品规格、价格、客户反馈、案例结果和数据不得扩大适用范围；正式规则或强制标准只能依据已取得且身份匹配的原始文件核查。仅有转述、摘要、问答或无法定位的文本时，不得冒充正式规则原文。来源已取得不等于结论适用，也不自动证明其当前有效。","每条 fact_pack 必须给出 source_kind（policy、case_news、qa、data）与 verification_basis（provided_material、external_official、unverified），只能使用既有枚举。按内容选择 source_kind：policy 仅用于实际涉及的正式规则或强制标准，case_news 用于案例或公开事件，qa 用于问答，data 用于产品资料、规格、价格或数据；无法核实的依据标 unverified。金额、参数、日期、范围和结果等定量内容必须忠实保留原文及单位。","_enrichment_official_clauses.documents 中的 topic_slots 与 retrieval_source 只记录材料的检索关联，不证明来源与断言一致或结论适用。分别核对 long_form 和 micro_headline；检索命中、取得正文和完成事实核验是不同状态，不得把一个槽位的材料用于另一个槽位。"],
+  "tools": ["search_official", "read_source", "cross_check", "risk_tag"],
+  "input_schema": {
+    "type": "object",
+    "required": ["approved_topic", "source_candidates"],
+    "properties": {
+      "approved_topic": {"type": "object"},
+      "source_candidates": {"type": "array"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["fact_pack", "high_risk_flags"],
+    "properties": {
+      "fact_pack": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "claim",
+            "conclusion",
+            "source",
+            "publication_date",
+            "applicable_subject",
+            "applicable_time",
+            "limitations",
+            "topic_slot",
+            "document_number",
+            "article_clause",
+            "effective_date",
+            "validity_status",
+            "superseded_by",
+            "quantitative_threshold"
+          ],
+          "properties": {
+            "claim": {"type": "string"},
+            "conclusion": {"type": "string"},
+            "source": {"type": "string"},
+            "publication_date": {"type": "string"},
+            "applicable_subject": {"type": "string"},
+            "applicable_time": {"type": "string"},
+            "limitations": {"type": "string"},
+            "topic_slot": {"type": "string", "enum": ["long_form", "micro_headline"]},
+            "document_number": {"type": "string"},
+            "article_clause": {"type": "string"},
+            "effective_date": {"type": "string"},
+            "validity_status": {"type": "string", "enum": ["现行有效", "部分废止", "全文失效", "未核实"]},
+            "superseded_by": {"type": "string"},
+            "quantitative_threshold": {"type": "string"},
+            "source_kind": {"type": "string", "enum": ["policy", "case_news", "qa", "data"]},
+            "verification_basis": {"type": "string", "enum": ["provided_material", "external_official", "unverified"]},
+            "source_quote": {"type": "string"}
+          }
+        }
+      },
+      "high_risk_flags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["claim", "level", "reason", "missing_evidence", "suggested_action", "topic_slot"],
+          "properties": {
+            "claim": {"type": "string"},
+            "level": {"type": "string"},
+            "reason": {"type": "string"},
+            "missing_evidence": {"type": "string"},
+            "suggested_action": {"type": "string"},
+            "topic_slot": {"type": "string", "enum": ["long_form", "micro_headline"]}
+          }
+        }
+      }
+    }
+  },
+  "model_policy": {"strategy": "evidence_first", "live_tools": false, "human_confirmation_required": false}
+}

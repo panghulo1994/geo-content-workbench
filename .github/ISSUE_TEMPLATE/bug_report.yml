@@ -1,0 +1,35 @@
+name: Bug 报告 / Bug Report
+description: 反馈程序缺陷、部署失败或界面异常
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述 / What happened?
+      description: 清晰描述遇到的错误或异常现象
+      placeholder: 例如：执行 docker compose up --build 时某步骤报错……
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 运行 ...
+        2. 点击 ...
+        3. 看到报错 ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境 / Environment
+      placeholder: 例如：Windows 11 + Docker Desktop 4.x / Ubuntu 24.04 + Docker 27.x
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（请先脱敏移除 API Key / Token）
+      render: shell

@@ -1,0 +1,34 @@
+{
+  "gates": [
+    {
+      "id": "gate.prefill_review",
+      "stage_id": "prefill_gate",
+      "name": "Human delivery approval",
+      "category": "prefill_review",
+      "reviewer": "human",
+      "auto_approve": false,
+      "manual_action_required": true,
+      "decision_options": ["approve", "rework"]
+    },
+    {
+      "id": "gate.manual_release",
+      "stage_id": "manual_publish_gate",
+      "name": "Human publication record",
+      "category": "manual_release",
+      "reviewer": "human",
+      "auto_approve": false,
+      "manual_action_required": true,
+      "decision_options": ["confirm_manual_action", "rework"]
+    },
+    {
+      "id": "gate.self_review",
+      "stage_id": "self_review_gate",
+      "name": "Manual self-review record",
+      "category": "self_review",
+      "reviewer": "human",
+      "auto_approve": false,
+      "manual_action_required": true,
+      "decision_options": ["approve", "rework"]
+    }
+  ]
+}
