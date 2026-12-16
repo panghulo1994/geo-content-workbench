@@ -50,7 +50,7 @@ GEO Content Workbench solves this by connecting your **profile-scoped local know
   <img src="docs/images/architecture.svg" alt="GEO Content Workbench Architecture" width="100%" />
 </p>
 
-- **`backend/` (FastAPI, Python 3.12, SQLite, embedded ChromaDB)**: workflow state machine, 19-stage community pipeline, profile-isolated document ingestion/retrieval, numeric/arithmetic quality checker, and human approval gates.
+- **`backend/` (FastAPI, Python 3.12, SQLite, embedded ChromaDB)**: workflow state machine, 17-stage community pipeline, profile-isolated document ingestion/retrieval, numeric/arithmetic quality checker, and human approval gates.
 - **`geo-engine/` (FastAPI, SQLite)**: standalone GEO observation API for templates, projects, fixed question protocols, observation windows, raw answer/source archiving, and content-to-GEO sync.
 - **`frontend/` (React 19, TypeScript, Vite 6, UnoCSS, Nginx)**: local web workbench proxying `/api/` over the container loopback namespace; community variant strips non-community extensions at build time.
 - **Supply-chain hardening**: digest-pinned Docker base images, strict `--require-hashes` Python locks, pinned Debian 13.8 & Alpine 3.24.4 runtime security packages (`frontend` runtime verified at 0 Trivy vulnerabilities).
@@ -106,7 +106,7 @@ The Apache-2.0 Community Edition ships the complete 17-stage local-first loop (*
 
 ## Roadmap
 
-- **v0.1.0 (Current)**: profile-scoped local KB, 19-stage community workflow, human publication handoff, repeatable GEO observation & sync, hardened Docker Compose setup.
+- **v0.1.0 (Current)**: profile-scoped local KB, 17-stage community workflow, human publication handoff, repeatable GEO observation & sync, hardened Docker Compose setup.
 - **v0.2.0**: one-command demo fixture loader, GEO report export (Markdown/PDF/CSV), smooth env-prefix aliasing, expanded i18n.
 - **v0.3.0**: extensible GEO observation adapters, multi-reviewer approval views, incremental KB sync.
 
