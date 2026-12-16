@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <b>English</b> · <a href="#quick-start-3-minutes">Quick Start</a> · <a href="#screenshots">Screenshots</a> · <a href="#architecture">Architecture</a> · <a href="#license-and-contact">Contact & License</a>
+  <a href="README.md">简体中文</a> · <b>English</b> · <a href="#quick-start-3-minutes">Quick Start</a> · <a href="#screenshots">Screenshots</a> · <a href="#architecture">Architecture</a> · <a href="#community-edition-vs-enterprise-customization">Editions</a> · <a href="#license-and-contact">Contact & License</a>
 </p>
 
 ---
@@ -75,6 +75,23 @@ docker compose up --build
 Open **`http://127.0.0.1:5174`** and sign in with `TAX_AGENTS_API_TOKEN` from your generated `.env`.
 
 To generate real content, configure any OpenAI-compatible provider in `.env` (`TAX_AGENTS_MODEL_BASE_URL`, `TAX_AGENTS_MODEL_API_KEY`, `TAX_AGENTS_MODEL_NAME` — works with OpenAI, DeepSeek, Doubao/Ark, Qwen/DashScope, Kimi, Ollama, vLLM, etc.). You can also use the **GEO Observation** module standalone without configuring a generation key.
+
+---
+
+## Community Edition vs Enterprise Customization
+
+The Apache-2.0 Community Edition ships the complete 17-stage local-first loop (**profile-scoped knowledge base, end-to-end article drafting & fact checking, human publication/self-review tracking, and GEO observation + feedback sync**) for free self-hosting and commercial use. For organizations that want industry-specific compliance tuning and hands-on rollout, we also offer tailored enterprise delivery:
+
+| Area | Community Edition (Apache-2.0, Free) | Enterprise Customization & Hands-On Rollout |
+|---|---|---|
+| **Knowledge Base** | Profile-isolated local KB, document parsing, keyword/vector retrieval & RAG chat | Industry taxonomy design, legacy knowledge cleansing, and incremental sync pipelines |
+| **Content & Fact QA** | Full 17-stage pipeline (topic → fact check → outline → draft → adaptation → QA) | Domain-specific compliance rule engines, claim guardrails, and brand voice locks |
+| **Publishing & Review** | Copy-ready handoff, manual public URL registration, per-platform self-review logs | Multi-role internal approval workflows and compliant team collaboration ledgers |
+| **Multimodal & Video** | External video URL attribution inside GEO sync | Custom compliant visual / short-video script and media workflow extensions |
+| **GEO Measurement** | Standalone GEO engine, fixed question protocols, manual retests & task↔GEO sync | Scheduled multi-window audit orchestration, cross-model dashboards, and executive report exports |
+| **Deployment & Support** | Self-hosted Docker Compose (`source + Dockerfiles`) | **Private on-prem deployment, LLM routing optimization, and 1-on-1 team onboarding** |
+
+> For enterprise deployment, vertical customization, or GEO workflow consulting, contact `yanyuxiao` at `526524557@qq.com`.
 
 ---
 
